@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKmsg - IK系列插件站</title>
+    <meta name="description" content="IKmsg - 现代化的服务器私聊系统，支持离线留言与GUI交互">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body
+    class="text-slate-800 dark:text-slate-200 selection:bg-indigo-100 selection:text-indigo-600 dark:selection:bg-indigo-900 dark:selection:text-indigo-300">
+
+    <div class="bg-aurora"></div>
+    <div class="bg-midnight"></div>
+
+    <nav class="fixed w-full z-50 glass-card border-b border-white/50 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                        IK</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">SERIES</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleTheme()"
+                        class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-600 dark:text-yellow-300 hover:bg-white/50 dark:hover:bg-slate-700 transition border border-white/50 dark:border-white/10">
+                        <i class="fa-solid fa-sun dark:hidden"></i>
+                        <i class="fa-solid fa-moon hidden dark:inline"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 min-h-screen flex flex-col justify-between">
+        <main class="page-section active block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <a href="index.html"
+                    class="mb-8 flex items-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition inline-block">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> 返回首页
+                </a>
+
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
+                    <div>
+                        <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">IKmsg <span
+                                class="text-lg font-normal text-slate-500 dark:text-slate-400 ml-2">私聊系统</span></h1>
+                        <p class="text-fuchsia-600 dark:text-fuchsia-400 font-medium">类型: 社交 / 用于交互 / 基础</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex gap-3">
+                        <a href="http://b-bu.cn/b00g45cvaf" target="_blank"
+                            class="download-btn download-btn-pulse px-6 py-2 bg-fuchsia-600 hover:bg-fuchsia-700 text-white rounded-lg shadow-lg"
+                            style="--btn-color-rgb: 192, 38, 211;">
+                            <i class="fa-solid fa-download mr-2"></i>下载插件
+                        </a>
+                        <span class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg shadow-md flex items-center gap-2 animate-pulse">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>密码: IK系列</span>
+                        </span>
+                        <button onclick="toggleChangelog()" class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition"><i class="fa-solid fa-history mr-2"></i>更新日志</button> <a href="#" class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition"><i class="fa-brands fa-github mr-2"></i>源码</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- 左侧：详细介绍 -->
+                    <div class="space-y-8">
+                        <!-- 前置需求 -->
+                        <div class="glass-card p-6 rounded-2xl border-l-4 border-yellow-500">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation text-yellow-500 mr-2"></i> 前置需求
+                            </h3>
+                            <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-center">
+                                    <i class="fa-solid fa-check text-green-500 mr-2"></i>
+                                    <span><strong>基础环境：</strong>LiteLoaderBDS (无额外插件依赖)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-star text-yellow-500 mr-2"></i> 核心特性
+                            </h3>
+                            <ul class="space-y-4 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>离线留言：</strong>接收方不在线？没关系。系统会自动存储消息，待对方上线时第一时间通知。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>GUI交互：</strong>告别繁琐的指令，通过可视化表单选择在线/离线玩家，轻松发起对话。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>历史记录：</strong>自动保存近期的聊天记录，随时翻阅与好友的点滴回忆。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>智能搜索：</strong>即使服务器人数众多，也能通过模糊搜索快速定位你要找的那个TA。</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-terminal text-slate-500 mr-2"></i> 指令与权限
+                            </h3>
+                            <div class="space-y-3">
+                                <div
+                                    class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg flex justify-between items-center">
+                                    <code class="text-fuchsia-600 dark:text-fuchsia-400 font-bold">/msg</code>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">打开私聊主菜单 (全员可用)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：代码预览与配置说明 -->
+                    <div class="space-y-6">
+                        <!-- 数据文件说明 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-database text-slate-500 mr-2"></i> 数据存储说明
+                            </h3>
+                            <p class="text-sm text-slate-500 mb-4">插件采用JSON文件存储消息数据，无需连接数据库：</p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left text-slate-600 dark:text-slate-300">
+                                    <thead
+                                        class="text-xs text-slate-700 uppercase bg-slate-100 dark:bg-slate-700 dark:text-slate-400">
+                                        <tr>
+                                            <th scope="col" class="px-4 py-3 rounded-l-lg">路径</th>
+                                            <th scope="col" class="px-4 py-3">用途</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b dark:border-slate-700">
+                                            <td class="px-4 py-3 font-mono text-fuchsia-500">plugins/IKmsg/data.json
+                                            </td>
+                                            <td class="px-4 py-3">存储所有玩家的聊天记录、离线消息队列及未读状态。</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-1 rounded-2xl shadow-2xl">
+                            <div class="bg-slate-900 rounded-xl overflow-hidden">
+                                <div class="flex items-center px-4 py-2 bg-slate-800 space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    <span class="text-xs text-slate-400 ml-2 font-mono">IKmsg.js (Logic)</span>
+                                </div>
+                                <div class="p-6 overflow-x-auto">
+                                    <pre class="text-sm font-mono leading-relaxed text-slate-300"><code class="text-slate-500">// 离线消息处理逻辑</code>
+<code class="text-purple-400">function</code> <code class="text-blue-300">saveOfflineMessage</code>(receiverXuid, senderName, content) {
+    <code class="text-purple-400">if</code> (!offlineMessages[receiverXuid]) {
+        offlineMessages[receiverXuid] <code class="text-slate-300">=</code> {
+            <code class="text-orange-300">"sender"</code>: senderName,
+            <code class="text-orange-300">"content"</code>: content
+        };
+    }
+}
+
+<code class="text-slate-500">// 玩家上线提醒</code>
+mc.listen(<code class="text-green-300">"onJoin"</code>, player <code class="text-purple-400">=></code> {
+    <code class="text-purple-400">const</code> xuid <code class="text-slate-300">=</code> player.xuid;
+    <code class="text-purple-400">if</code> (offlineMessages[xuid]) {
+        player.tell(<code class="text-green-300">`§c[IKmsg] §d你有一条来自 §a${offlineMessages[xuid].sender} §d的未读消息`</code>);
+        <code class="text-purple-400">delete</code> offlineMessages[xuid];
+    }
+});</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer
+            class="border-t border-slate-200 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+                <p class="text-slate-500 dark:text-slate-400 font-medium">© 2024 - 2026 I IKUN2004. All rights reserved.
+                </p>
+            </div>
+        </footer>
+    
+
+    <!-- 更新日志模态框 -->
+    <div id="changelogModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleChangelog()"></div>
+        <div class="relative flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl">
+                <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-yellow-500"></i>
+                        更新日志
+                    </h3>
+                    <button onclick="toggleChangelog()" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- v1.x.x -->
+                    <div class="relative pl-8 border-l-2 border-yellow-500">
+                        <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center">
+                            <i class="fa-solid fa-star text-white text-xs"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-700 dark:text-yellow-300 text-sm font-bold rounded-full">v1.0.0</span>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">2026-04-19</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">✨ 当前版本</h4>
+                        <ul class="space-y-1 text-slate-600 dark:text-slate-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                插件核心功能完善
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                优化性能和稳定性
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                修复已知问题
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChangelog() {
+            const modal = document.getElementById('changelogModal');
+            modal.classList.toggle('hidden');
+        }
+</div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</body>
+
+</html>

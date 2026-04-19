@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKDailyOrder Pro - IK系列插件站</title>
+    <meta name="description" content="IKDailyOrder Pro - 包含任务刷新、多元奖励与深度交互的 RPG 悬赏系统">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body
+    class="text-slate-800 dark:text-slate-200 selection:bg-indigo-100 selection:text-indigo-600 dark:selection:bg-indigo-900 dark:selection:text-indigo-300">
+
+    <div class="bg-aurora"></div>
+    <div class="bg-midnight"></div>
+
+    <nav class="fixed w-full z-50 glass-card border-b border-white/50 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                        IK</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">SERIES</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleTheme()"
+                        class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-600 dark:text-yellow-300 hover:bg-white/50 dark:hover:bg-slate-700 transition border border-white/50 dark:border-white/10">
+                        <i class="fa-solid fa-sun dark:hidden"></i>
+                        <i class="fa-solid fa-moon hidden dark:inline"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 min-h-screen flex flex-col justify-between">
+        <main class="page-section active block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <a href="index.html"
+                    class="mb-8 flex items-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition inline-block">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> 返回首页
+                </a>
+
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
+                    <div>
+                        <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">IKDailyOrder Pro <span
+                                class="text-lg font-normal text-slate-500 dark:text-slate-400 ml-2">每日任务系统</span></h1>
+                        <p class="text-indigo-600 dark:text-indigo-400 font-medium">类型: 经济 / RPG / 活跃度</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex gap-3">
+                        <a href="http://b-bu.cn/b00g45cvaf" target="_blank"
+                            class="download-btn download-btn-pulse px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-lg"
+                            style="--btn-color-rgb: 5, 150, 105;">
+                            <i class="fa-solid fa-download mr-2"></i>下载插件
+                        </a>
+                        <span class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg shadow-md flex items-center gap-2 animate-pulse">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>密码: IK系列</span>
+                        </span>
+                        <button onclick="toggleChangelog()"
+                            class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition">
+                            <i class="fa-solid fa-history mr-2"></i>更新日志
+                        </button>
+                        <a href="#"
+                            class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition">
+                            <i class="fa-brands fa-github mr-2"></i>源码
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- 左侧：详细介绍 -->
+                    <div class="space-y-8">
+                        <!-- 核心特性 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-rocket text-indigo-500 mr-2"></i> 🚀 v3.1.0 深度交互版特性
+                            </h3>
+                            <ul class="space-y-4 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-rotate text-blue-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <strong>任务刷新系统 (Reroll)：</strong><br>
+                                        <span class="text-sm">不喜欢当前悬赏？消耗少量货币即可一键更换任务，让每日挑战更具灵活性。</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-gift text-pink-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <strong>多元奖励支持：</strong><br>
+                                        <span class="text-sm">任务奖励不再局限于金币，现已支持『金币、物品、指令』三种类型，可发放神器或执行特殊命令。</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-hand-pointer text-amber-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <strong>深度行为监听：</strong><br>
+                                        <span class="text-sm">新增钓鱼（防刷冷却）、消耗品（吃喝药水）及特定交互（剪羊毛/打火石/提水）的统计支持。</span>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-table-list text-purple-500 mt-1 mr-3"></i>
+                                    <div>
+                                        <strong>UI 与管理升级：</strong><br>
+                                        <span class="text-sm">任务列表升级为详情页按钮模式；管理员可在游戏内直接通过 UI 配置复杂的奖励类型与任务参数。</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- 任务类型展示 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-layer-group text-slate-500 mr-2"></i> 任务类型与功能
+                            </h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div
+                                    class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                                    <span class="text-xs font-bold text-indigo-500 uppercase">Interaction</span>
+                                    <h4 class="font-bold mt-1">交互与行为</h4>
+                                    <p class="text-xs text-slate-500 mt-1">支持钓鱼、剪羊毛、打火石、吃喝等丰富动作。</p>
+                                </div>
+                                <div
+                                    class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                                    <span class="text-xs font-bold text-pink-500 uppercase">System</span>
+                                    <h4 class="font-bold mt-1">任务刷新</h4>
+                                    <p class="text-xs text-slate-500 mt-1">不喜欢就换！消耗货币重置单个任务。</p>
+                                </div>
+                                <div
+                                    class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                                    <span class="text-xs font-bold text-amber-500 uppercase">Rewards</span>
+                                    <h4 class="font-bold mt-1">多元奖励</h4>
+                                    <p class="text-xs text-slate-500 mt-1">支持金币、给予物品或执行自定义指令。</p>
+                                </div>
+                                <div
+                                    class="p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-100 dark:border-slate-700">
+                                    <span class="text-xs font-bold text-emerald-500 uppercase">Content</span>
+                                    <h4 class="font-bold mt-1">海量任务库</h4>
+                                    <p class="text-xs text-slate-500 mt-1">内置 210+ 种预设任务，开箱即用。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 指令说明 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-terminal text-slate-500 mr-2"></i> 指令与交互
+                            </h3>
+                            <div class="space-y-3">
+                                <div
+                                    class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg flex justify-between items-center">
+                                    <code class="text-indigo-600 dark:text-indigo-400 font-bold">/ikdor</code>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">打开任务主菜单</span>
+                                </div>
+                                <div
+                                    class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg flex justify-between items-center">
+                                    <code class="text-indigo-600 dark:text-indigo-400 font-bold">/ikdor admin</code>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">打开可视化管理面板 (需OP)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：代码预览与配置说明 -->
+                    <div class="space-y-6">
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-gear text-slate-500 mr-2"></i> 核心配置
+                            </h3>
+                            <div class="overflow-x-auto text-sm">
+                                <table class="w-full text-left">
+                                    <thead class="text-slate-500 border-b border-slate-200 dark:border-slate-700">
+                                        <tr>
+                                            <th class="pb-2 font-medium">配置项</th>
+                                            <th class="pb-2 font-medium text-right">默认值</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="text-slate-600 dark:text-slate-400">
+                                        <tr>
+                                            <td class="py-2">启用任务刷新</td>
+                                            <td class="py-2 text-right">true</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2">刷新任务花费</td>
+                                            <td class="py-2 text-right">500</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2">全局奖励倍率</td>
+                                            <td class="py-2 text-right">1.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="py-2">每日任务数量</td>
+                                            <td class="py-2 text-right">5</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-1 rounded-2xl shadow-2xl">
+                            <div class="bg-slate-900 rounded-xl overflow-hidden">
+                                <div class="flex items-center px-4 py-2 bg-slate-800 space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    <span class="text-xs text-slate-400 ml-2 font-mono">config.json (Preview)</span>
+                                </div>
+                                <div class="p-6 overflow-x-auto">
+                                    <pre class="text-sm font-mono leading-relaxed text-slate-300">{
+    <code class="text-orange-300">"启用任务刷新"</code>: <code class="text-purple-400">true</code>,
+    <code class="text-orange-300">"刷新任务花费"</code>: <code class="text-red-300">500</code>,
+    <code class="text-orange-300">"全局奖励倍率"</code>: <code class="text-red-300">1.0</code>,
+    <code class="text-orange-300">"货币名称"</code>: <code class="text-green-300">"坤币"</code>,
+    <code class="text-orange-300">"taskTypes"</code>: {
+        <code class="text-orange-300">"fishing"</code>: <code class="text-purple-400">true</code>,
+        <code class="text-orange-300">"consume"</code>: <code class="text-purple-400">true</code>
+    }
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer
+            class="border-t border-slate-200 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+                <p class="text-slate-500 dark:text-slate-400 font-medium">© 2024 - 2026 I IKUN2004. All rights reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 更新日志模态框 -->
+    <div id="changelogModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleChangelog()"></div>
+        <div class="relative flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl">
+                <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>
+                        更新日志
+                    </h3>
+                    <button onclick="toggleChangelog()" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- v3.1.0 -->
+                    <div class="relative pl-8 border-l-2 border-indigo-500">
+                        <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-indigo-500 flex items-center justify-center">
+                            <i class="fa-solid fa-star text-white text-xs"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-sm font-bold rounded-full">v3.1.0</span>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">2026-04-19</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">✨ 当前版本</h4>
+                        <ul class="space-y-1 text-slate-600 dark:text-slate-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                优化任务刷新算法
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                增强奖励计算机制
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                修复部分任务类型的兼容性问题
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                提升整体性能表现
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChangelog() {
+            const modal = document.getElementById('changelogModal');
+            modal.classList.toggle('hidden');
+        }
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</body>
+
+</html>

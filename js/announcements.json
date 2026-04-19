@@ -1,0 +1,26 @@
+[
+    {
+        "id": "update_20260216",
+        "date": "2026-02-16",
+        "title": "🚀 IKDailyOrder Pro v3.1.0 深度交互版",
+        "type": "update",
+        "content": "<p class='mb-2'>本次更新极大地丰富了任务的多样性与交互深度：</p><ul class='list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-300'><li><strong>[新增] 任务刷新系统 (Reroll)：</strong>支持玩家消耗货币更换不喜欢的悬赏任务。</li><li><strong>[新增] 多元奖励支持：</strong>任务奖励现在支持“金币、物品、指令”三种类型。</li><li><strong>[新增] 行为监听：</strong>支持钓鱼、消耗品（吃喝）、特定交互（剪羊毛/打火石等）统计。</li><li><strong>[优化] 悬赏中心 UI：</strong>任务列表改为按钮形式，点击可进入详情页进行刷新或查看详细倍率。</li><li><strong>[管理] 扩展管理面板：</strong>管理员在添加任务时，可以直接在 UI 中选择奖励类型并填写对应内容。</li></ul>",
+        "active": true
+    },
+    {
+        "id": "update_20260215",
+        "date": "2026-02-15",
+        "title": "🚀 IKDailyOrder Pro v3.0.0 更新日志",
+        "type": "update",
+        "content": "<p class='mb-2'>这是本插件的一次革命性升级，将原本死板的任务系统彻底转化为动态的 RPG 悬赏体系：</p><ul class='list-disc pl-5 space-y-2 text-sm text-slate-600 dark:text-slate-300'><li><strong>[核心] 随机任务池系统：</strong>支持从 random_pool.json 原型库中按权重和概率随机抽取任务，告别千篇一律。</li><li><strong>[核心] 全局倍率算法：</strong>管理员可一键动态平衡全服的任务难度与金币产出。</li><li><strong>[新增] 深度兼容：</strong>全面支持 GwNickName 昵称显示，任务说明 (Desc) 增强沉浸感。</li><li><strong>[优化] Pro 级视觉 UI：</strong>引入弹窗通知、精美排行榜及跨天不丢失的 BossBar 进度条。</li><li><strong>[功能] 完善后台：</strong>在线调整倍率、重载配置、重置进度。</li><li><strong>[底层] 性能优化：</strong>大幅优化挖掘与击杀时的计算效率，自动定期存盘。</li></ul>",
+        "active": false
+    },
+    {
+        "id": "maintenance_notice",
+        "date": "2026-02-10",
+        "title": "🚧 系统维护通知",
+        "type": "notice",
+        "content": "服务器将于本周五凌晨 2:00 进行例行维护，预计时长 30 分钟。",
+        "active": false
+    }
+]

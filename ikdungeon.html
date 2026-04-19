@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IKDungeon - IK系列插件站</title>
+    <meta name="description" content="IKDungeon - 打造极致的 PVE 副本与 Boss 挑战体验，难度梯度，连来绝杀试炼">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body
+    class="text-slate-800 dark:text-slate-200 selection:bg-indigo-100 selection:text-indigo-600 dark:selection:bg-indigo-900 dark:selection:text-indigo-300">
+
+    <div class="bg-aurora"></div>
+    <div class="bg-midnight"></div>
+
+    <nav class="fixed w-full z-50 glass-card border-b border-white/50 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                        IK</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">SERIES</span>
+                </a>
+                <div class="flex items-center gap-4">
+
+                    <a href="index.html"
+                        class="nav-btn text-slate-600 dark:text-slate-300 px-3 py-2 rounded-md text-sm font-medium hidden md:block transition-colors">主页</a>
+                    <a href="index.html#contact"
+                        class="nav-btn text-slate-600 dark:text-slate-300 px-3 py-2 rounded-md text-sm font-medium hidden md:block transition-colors">社区</a>
+
+                    <a href="#" target="_blank"
+                        class="text-slate-600 dark:text-slate-300 hover:text-black dark:hover:text-white transition-colors hidden md:block mr-2">
+                        <i class="fa-brands fa-github text-xl"></i>
+                    </a>
+
+                    <button onclick="toggleTheme()"
+                        class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-600 dark:text-yellow-300 hover:bg-white/50 dark:hover:bg-slate-700 transition border border-white/50 dark:border-white/10">
+                        <i class="fa-solid fa-sun dark:hidden"></i>
+                        <i class="fa-solid fa-moon hidden dark:inline"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 min-h-screen flex flex-col justify-between">
+        <main class="page-section active block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <a href="index.html"
+                    class="mb-8 flex items-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition inline-block">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> 返回首页
+                </a>
+
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
+                    <div>
+                        <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">IKDungeon <span
+                                class="text-lg font-normal text-slate-500 dark:text-slate-400 ml-2">副本系统</span>
+                        </h1>
+                        <p class="text-indigo-700 dark:text-indigo-400 font-medium">类型: RPG / PVE / 副本 <span
+                                class="text-xs text-slate-400 ml-2">(原作者：清漪花开)</span></p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex gap-3">
+                        <a href="http://b-bu.cn/b00g45cvaf" target="_blank"
+                            class="download-btn download-btn-pulse px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-lg"
+                            style="--btn-color-rgb: 5, 150, 105;">
+                            <i class="fa-solid fa-download mr-2"></i>下载插件
+                        </a>
+                        <span class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg shadow-md flex items-center gap-2 animate-pulse">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>密码: IK系列</span>
+                        </span>
+                        <button onclick="toggleChangelog()"
+                            class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition">
+                            <i class="fa-solid fa-history mr-2"></i>更新日志
+                        </button>
+                        <a href="https://www.minebbs.com/threads/intensifymonster-intensify.14481/" target="_blank"
+                            class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition">
+                            <i class="fa-solid fa-link mr-2"></i>原帖
+                        </a>
+                        <a href="#"
+                            class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition">
+                            <i class="fa-brands fa-github mr-2"></i>源码
+                        </a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- 左侧：详细介绍 -->
+                    <div class="space-y-8">
+                        <!-- 前置需求 -->
+                        <div class="glass-card p-6 rounded-2xl border-l-4 border-yellow-500">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation text-yellow-500 mr-2"></i> 前置需求
+                            </h3>
+                            <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-center">
+                                    <i class="fa-solid fa-check text-green-500 mr-2"></i>
+                                    <span><strong>基础环境：</strong>LiteLoaderBDS</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa-solid fa-check text-green-500 mr-2"></i>
+                                    <span><strong>经济对接（可选）：</strong>LLMoney / Scoreboard</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa-solid fa-check text-green-500 mr-2"></i>
+                                    <span><strong>昵称显示（可选）：</strong>GwNickName</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-star text-yellow-500 mr-2"></i> 核心特性
+                            </h3>
+                            <ul class="space-y-4 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>完善体系：</strong>内置 Lv.1~10
+                                        多难度梯度副本，支持波次进攻模式与动态难度机制（随人数线性增幅）。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>组队交互：</strong>支持一键组队、全员传送、无缝衔接与上线即提示查看模式。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>智能AI：</strong>Boss拥有黑暗召唤、缠绕攻击、死亡爆炸、反伤藤蔓、闪避突袭、吸血光环等多种强化技能。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>丰富系统：</strong>支持竞速、伤害排行榜，自定义指令奖励，并完美衔接 GwNickName
+                                        显示个性昵称。</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-terminal text-slate-500 mr-2"></i> 指令与操作
+                            </h3>
+                            <div class="space-y-3">
+                                <div
+                                    class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg flex justify-between items-center">
+                                    <code class="text-indigo-700 dark:text-indigo-400 font-bold">/ikfb</code>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">打开副本主菜单（或
+                                        /ikdungeon）</span>
+                                </div>
+                                <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg">
+                                    <p class="text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">
+                                        菜单功能：</p>
+                                    <ul
+                                        class="list-disc list-inside text-xs text-slate-500 dark:text-slate-400 space-y-1">
+                                        <li><strong>挑战副本：</strong>选择难度并开始挑战</li>
+                                        <li><strong>排行榜：</strong>查看全服竞速与伤害排名</li>
+                                        <li><strong>关卡说明：</strong>查看怪物属性与技能详情</li>
+                                        <li><strong>OP管理：</strong>设定祭坛中心、添加副本入口、设置结算点
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：代码预览和配置说明 -->
+                    <div class="space-y-6">
+                        <!-- 配置说明 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-gear text-slate-500 mr-2"></i> 系统设置 (Config.json)
+                            </h3>
+                            <p class="text-sm text-slate-500 mb-4">全局功能开关与基础设置。</p>
+                            <div class="overflow-x-auto mb-6">
+                                <pre
+                                    class="text-xs font-mono leading-relaxed text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 p-4 rounded-lg">
+{
+    "EnableDungeon": true,        <span class="text-slate-400">// 副本总开关</span>
+    "WaveInterval": true,         <span class="text-slate-400">// 是否开启波次刷怪间隔（5秒）</span>
+    "UseGwNickName": true,        <span class="text-slate-400">// 是否关联 GwNickName 插件</span>
+    <span class="text-slate-400">// 以下坐标由游戏内指令自动生成，无需手动修改</span>
+    "AltarCenter": { "x": 100, "y": 64, "z": 100, "dimid": 0 },
+    "SettlementPoint": { "x": 0, "y": 70, "z": 0, "dimid": 0 }
+}</pre>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-file-code text-slate-500 mr-2"></i> 关卡配置 (Templates.json)
+                            </h3>
+                            <p class="text-sm text-slate-500 mb-4">
+                                高度自定义的关卡编辑器，决定副本难度与乐趣。</p>
+                            <div class="overflow-x-auto">
+                                <pre
+                                    class="text-xs font-mono leading-relaxed text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 p-4 rounded-lg">
+"level_7": {
+    "displayName": "§c[Lv.7] 炽焰壁垒",
+    "mobsPerWave": 5,
+    "mobConfig": {
+        "OriginalData": {
+            "type": "minecraft:blaze",
+            "health": 800,
+            "customName": "§6火焰领主"
+        },
+        "OtherAbility": {
+            "brambles": true,       // 反伤藤蔓
+            "SpawnProbability": 100 // 生成概率
+        },
+        "callEntity": {
+             "callEntityState": true // 黑暗召唤
+        }
+    }
+}</pre>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-1 rounded-2xl shadow-2xl">
+                            <div class="bg-slate-900 rounded-xl overflow-hidden">
+                                <div class="flex items-center px-4 py-2 bg-slate-800 space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    <span class="text-xs text-slate-400 ml-2 font-mono">IKDungeon.js (AI Logic)</span>
+                                </div>
+                                <div class="p-6 overflow-x-auto">
+                                    <pre class="text-sm font-mono leading-relaxed text-slate-300"><code class="text-slate-500">// Boss 黑暗召唤技能逻辑</code>
+<code class="text-purple-400">function</code> <code class="text-blue-300">triggerDarkSummon</code>(boss, level) {
+    <code class="text-purple-400">if</code> (level < 7) <code class="text-purple-400">return</code>;
+    
+    <code class="text-slate-500">// 每5秒召唤随从</code>
+    setInterval(() => {
+        <code class="text-purple-400">if</code> (!boss.isValid()) <code class="text-purple-400">return</code>;
+        
+        <code class="text-purple-400">const</code> minions = [<code class="text-green-300">"minecraft:zombie"</code>, <code class="text-green-300">"minecraft:skeleton"</code>];
+        <code class="text-purple-400">for</code> (<code class="text-purple-400">let</code> i = 0; i < 3; i++) {
+            <code class="text-purple-400">let</code> type = minions[Math.floor(Math.random() * minions.length)];
+            level.spawnMob(type, boss.pos);
+        }
+        
+        boss.topTitle(<code class="text-green-300">"§cBoss 正在召唤黑暗随从！"</code>);
+    }, 5000);
+}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer
+            class="border-t border-slate-200 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+                <p class="text-slate-500 dark:text-slate-400 font-medium">© 2024 - 2026 I IKUN2004. All rights
+                    reserved.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- 更新日志模态框 -->
+    <div id="changelogModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleChangelog()"></div>
+        <div class="relative flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl">
+                <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-indigo-500"></i>
+                        更新日志
+                    </h3>
+                    <button onclick="toggleChangelog()" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- v1.0.0 -->
+                    <div class="relative pl-8 border-l-2 border-indigo-500">
+                        <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-indigo-500 flex items-center justify-center">
+                            <i class="fa-solid fa-star text-white text-xs"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-3 py-1 bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-sm font-bold rounded-full">v1.0.0</span>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">2026-04-19</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">✨ 当前版本</h4>
+                        <ul class="space-y-1 text-slate-600 dark:text-slate-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                完善副本核心玩法
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                优化Boss战斗体验
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                修复已知Bug
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChangelog() {
+            const modal = document.getElementById('changelogModal');
+            modal.classList.toggle('hidden');
+        }
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</body>
+
+</html>

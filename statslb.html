@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IK-StatsLB - IK系列插件站</title>
+    <meta name="description" content="IK-StatsLB - 依托于IKRank的排行榜全息显示插件，支持自定义悬浮文字">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    animation: {
+                        'bounce-slow': 'bounce 3s infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body
+    class="text-slate-800 dark:text-slate-200 selection:bg-indigo-100 selection:text-indigo-600 dark:selection:bg-indigo-900 dark:selection:text-indigo-300">
+
+    <div class="bg-aurora"></div>
+    <div class="bg-midnight"></div>
+
+    <nav class="fixed w-full z-50 glass-card border-b border-white/50 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <a href="index.html" class="flex-shrink-0 flex items-center gap-2">
+                    <div
+                        class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
+                        IK</div>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">SERIES</span>
+                </a>
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleTheme()"
+                        class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-600 dark:text-yellow-300 hover:bg-white/50 dark:hover:bg-slate-700 transition border border-white/50 dark:border-white/10">
+                        <i class="fa-solid fa-sun dark:hidden"></i>
+                        <i class="fa-solid fa-moon hidden dark:inline"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="pt-24 min-h-screen flex flex-col justify-between">
+        <main class="page-section active block">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+                <a href="index.html"
+                    class="mb-8 flex items-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition inline-block">
+                    <i class="fa-solid fa-arrow-left mr-2"></i> 返回首页
+                </a>
+
+                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
+                    <div>
+                        <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">IK-StatsLB <span
+                                class="text-lg font-normal text-slate-500 dark:text-slate-400 ml-2">全息排行榜</span></h1>
+                        <p class="text-violet-600 dark:text-violet-400 font-medium">类型: 展示 / 装饰 / 附属</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex gap-3">
+                        <a href="http://b-bu.cn/b00g45cvaf" target="_blank"
+                            class="download-btn download-btn-pulse px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-lg"
+                            style="--btn-color-rgb: 5, 150, 105;">
+                            <i class="fa-solid fa-download mr-2"></i>下载插件
+                        </a>
+                        <span class="px-4 py-2 bg-gradient-to-r from-amber-500 to-orange-500 text-white rounded-lg shadow-md flex items-center gap-2 animate-pulse">
+                            <i class="fa-solid fa-lock"></i>
+                            <span>密码: IK系列</span>
+                        </span>
+                        <button onclick="toggleChangelog()" class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition"><i class="fa-solid fa-history mr-2"></i>更新日志</button> <a href="#" class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition"><i class="fa-brands fa-github mr-2"></i>源码</a>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+                    <!-- 左侧：详细介绍 -->
+                    <div class="space-y-8">
+                        <!-- 前置需求 -->
+                        <div class="glass-card p-6 rounded-2xl border-l-4 border-yellow-500">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-triangle-exclamation text-yellow-500 mr-2"></i> 前置需求
+                            </h3>
+                            <ul class="space-y-2 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-center">
+                                    <i class="fa-solid fa-check text-green-500 mr-2"></i>
+                                    <span><strong>核心插件：</strong>IKRank (提供排行榜数据源)</span>
+                                </li>
+                                <li class="flex items-center">
+                                    <i class="fa-solid fa-check text-green-500 mr-2"></i>
+                                    <span><strong>API支持：</strong>DebugShape (用于显示悬浮字，通常包含在 LSE 环境中)</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4 flex items-center">
+                                <i class="fa-solid fa-star text-yellow-500 mr-2"></i> 核心特性
+                            </h3>
+                            <ul class="space-y-4 text-slate-600 dark:text-slate-300">
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>全息显示：</strong>利用悬浮文字（FloatingText）技术，将枯燥的榜单数据直接展示在游戏场景中。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>无缝对接：</strong>完美兼容 IKRank 插件，自动读取挖掘、击杀、财富等所有榜单数据。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>实时更新：</strong>支持自定义刷新频率，确保玩家看到的排名永远是最新的。</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fa-solid fa-check text-green-500 mt-1 mr-3"></i>
+                                    <span><strong>可视化管理：</strong>无需复杂的坐标指令，OP 站在目标位置即可通过 GUI 菜单一键生成或移除排行榜。</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-terminal text-slate-500 mr-2"></i> 指令与权限
+                            </h3>
+                            <div class="space-y-3">
+                                <div
+                                    class="bg-slate-100 dark:bg-slate-800 p-3 rounded-lg flex justify-between items-center">
+                                    <code class="text-violet-600 dark:text-violet-400 font-bold">/ikslb</code>
+                                    <span class="text-xs text-slate-500 dark:text-slate-400">打开全息榜管理菜单 (仅OP)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右侧：代码预览与配置说明 -->
+                    <div class="space-y-6">
+                        <!-- 配置说明 -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-4">
+                                <i class="fa-solid fa-gear text-slate-500 mr-2"></i> 配置文件说明
+                            </h3>
+                            <p class="text-sm text-slate-500 mb-4">配置文件位于插件脚本内部 <code>CONFIG</code> 对象中 (IK-StatsLB.js)：
+                            </p>
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-sm text-left text-slate-600 dark:text-slate-300">
+                                    <thead
+                                        class="text-xs text-slate-700 uppercase bg-slate-100 dark:bg-slate-700 dark:text-slate-400">
+                                        <tr>
+                                            <th scope="col" class="px-4 py-3 rounded-l-lg">配置项</th>
+                                            <th scope="col" class="px-4 py-3">类型</th>
+                                            <th scope="col" class="px-4 py-3 rounded-r-lg">说明</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b dark:border-slate-700">
+                                            <td class="px-4 py-3 font-mono text-violet-500">updateIntervalSeconds</td>
+                                            <td class="px-4 py-3">Integer</td>
+                                            <td class="px-4 py-3">悬浮字数据的自动刷新间隔（秒）。</td>
+                                        </tr>
+                                        <tr class="border-b dark:border-slate-700">
+                                            <td class="px-4 py-3 font-mono text-violet-500">leaderboardTopN</td>
+                                            <td class="px-4 py-3">Integer</td>
+                                            <td class="px-4 py-3">每个排行榜显示前多少名玩家。</td>
+                                        </tr>
+                                        <tr class="border-b dark:border-slate-700">
+                                            <td class="px-4 py-3 font-mono text-violet-500">style</td>
+                                            <td class="px-4 py-3">Object</td>
+                                            <td class="px-4 py-3">定义分隔符、前三名颜色等样式。</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="px-4 py-3 font-mono text-violet-500">leaderboards</td>
+                                            <td class="px-4 py-3">Array</td>
+                                            <td class="px-4 py-3">定义可用的榜单列表，包括 ID、标题、IKRank对应键名以及单位。</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="glass-card p-1 rounded-2xl shadow-2xl">
+                            <div class="bg-slate-900 rounded-xl overflow-hidden">
+                                <div class="flex items-center px-4 py-2 bg-slate-800 space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                                    <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                                    <span class="text-xs text-slate-400 ml-2 font-mono">IK-StatsLB.js (Snippet)</span>
+                                </div>
+                                <div class="p-6 overflow-x-auto">
+                                    <pre class="text-sm font-mono leading-relaxed text-slate-300"><code class="text-purple-400">const</code> <code class="text-blue-300">CONFIG</code> <code class="text-slate-300">=</code> {
+    <code class="text-orange-300">"updateIntervalSeconds"</code>: <code class="text-red-300">3</code>, <code class="text-slate-500">// 刷新间隔(秒)</code>
+    <code class="text-orange-300">"leaderboardTopN"</code>: <code class="text-red-300">10</code>,      <code class="text-slate-500">// 显示前N名</code>
+    <code class="text-orange-300">"style"</code>: {
+        <code class="text-orange-300">"header_footer_char"</code>: <code class="text-green-300">"═"</code>,
+        <code class="text-orange-300">"rank_colors"</code>: [<code class="text-green-300">"§6"</code>, <code class="text-green-300">"§e"</code>, <code class="text-green-300">"§g"</code>]
+    },
+    <code class="text-orange-300">"leaderboards"</code>: [
+        { 
+            <code class="text-orange-300">id</code>: <code class="text-green-300">"mining_rank"</code>, 
+            <code class="text-orange-300">title</code>: <code class="text-green-300">"§a全服挖掘榜"</code>, 
+            <code class="text-orange-300">key</code>: <code class="text-green-300">"mining"</code> 
+        },
+        { 
+            <code class="text-orange-300">id</code>: <code class="text-green-300">"money_rank"</code>, 
+            <code class="text-orange-300">title</code>: <code class="text-green-300">"§e全服富豪榜"</code>, 
+            <code class="text-orange-300">key</code>: <code class="text-green-300">"money"</code> 
+        }
+    ]
+};</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer
+            class="border-t border-slate-200 dark:border-white/10 bg-white/60 dark:bg-slate-900/60 backdrop-blur-sm">
+            <div class="max-w-7xl mx-auto px-4 py-8 text-center">
+                <p class="text-slate-500 dark:text-slate-400 font-medium">© 2024 - 2026 I IKUN2004. All rights reserved.
+                </p>
+            </div>
+        </footer>
+    
+
+    <!-- 更新日志模态框 -->
+    <div id="changelogModal" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleChangelog()"></div>
+        <div class="relative flex items-center justify-center min-h-screen p-4">
+            <div class="glass-card rounded-2xl max-w-2xl w-full max-h-[80vh] overflow-y-auto shadow-2xl">
+                <div class="p-6 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-clock-rotate-left text-yellow-500"></i>
+                        更新日志
+                    </h3>
+                    <button onclick="toggleChangelog()" class="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 transition">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                <div class="p-6 space-y-6">
+                    <!-- v1.x.x -->
+                    <div class="relative pl-8 border-l-2 border-yellow-500">
+                        <div class="absolute -left-2.5 top-0 w-5 h-5 rounded-full bg-yellow-500 flex items-center justify-center">
+                            <i class="fa-solid fa-star text-white text-xs"></i>
+                        </div>
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="px-3 py-1 bg-yellow-100 dark:bg-yellow-900/50 text-yellow-700 dark:text-yellow-300 text-sm font-bold rounded-full">v1.0.0</span>
+                            <span class="text-sm text-slate-500 dark:text-slate-400">2026-04-19</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900 dark:text-white mb-2">✨ 当前版本</h4>
+                        <ul class="space-y-1 text-slate-600 dark:text-slate-300 text-sm">
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                插件核心功能完善
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                优化性能和稳定性
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa-solid fa-check text-green-500 mt-0.5"></i>
+                                修复已知问题
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChangelog() {
+            const modal = document.getElementById('changelogModal');
+            modal.classList.toggle('hidden');
+        }
+</div>
+
+    <script>
+        function toggleTheme() {
+            const html = document.documentElement;
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+</body>
+
+</html>
