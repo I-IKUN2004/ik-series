@@ -1,0 +1,69 @@
+:root {
+  --bg: #f4f5fb; --paper: #fff; --ink: #20233c; --soft: #555d78;
+  --line: #d8dbea; --accent: #5745b1; --tint: #eeebfb;
+}
+:root.dark {
+  --bg: #161827; --paper: #212436; --ink: #f4f2ff; --soft: #b7bed6;
+  --line: #393e55; --accent: #beb1ff; --tint: #34304d;
+}
+header, main, footer { width: min(1190px, 93%); }
+header { min-height: 64px; border: 0; }
+.brand b { border-radius: 8px; background: #5647a6; color: white; }
+nav .support-link { background: var(--tint); color: var(--accent); padding: 7px 12px; border-radius: 8px; }
+.workspace { margin-top: 0; gap: 28px 38px; grid-template-columns: minmax(0,1.9fr) minmax(260px,1fr); }
+.workspace .visual-mast {
+  min-height: clamp(215px,23vw,318px); display: flex; flex-direction: column; justify-content: center;
+  padding: clamp(24px,5vw,70px); border-radius: 20px; border: 0;
+  color: white; background-color: #171c39;
+  background-image: linear-gradient(90deg,#171c39 0%,#171c39ec 25%,transparent 70%), var(--harbor);
+  background-size: cover; background-position: center, right 58%; image-rendering: pixelated;
+}
+.visual-mast h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 850; letter-spacing: -.045em; }
+.workspace .visual-mast p { color: #e0dff7; }
+.workspace .visual-mast .workspace-platform { color: #bcb4ff; }
+.heading { border: 0; padding: 0; }
+#search { border-radius: 18px; padding: 7px 13px; }
+.workspace .grid { gap: 12px; }
+.card { display: grid; grid-template-columns: 46px minmax(0,1fr); column-gap: 13px; align-content: start; padding: 18px; border: 1px solid var(--line); border-radius: 14px; }
+.plugin-icon { grid-row: 1/4; width: 46px; height: 46px; display: grid; place-items: center; background: var(--tint); border-radius: 12px; font-size: 25px; }
+.card h3 { grid-column: 2; font-size: 18px; margin: 0; }
+.card span { grid-column: 2; font-size: 12px; letter-spacing: 0; overflow-wrap: anywhere; }
+.card small { grid-column: 2; justify-self: start; color: var(--accent); font: 600 11px/1.5 monospace; }
+.card p { grid-column: 1/-1; margin-top: 12px; line-height: 1.55; }
+.card i { display: none; }
+.workspace #updates { background: var(--paper); border: 1px solid var(--line); padding: 20px; border-radius: 16px; }
+.workspace #feed { gap: 0; }
+.workspace #feed > li { border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 14px 0; }
+.update-meta span { color: var(--accent); background: var(--tint); border: 0; }
+.ticket-intro { background: linear-gradient(145deg,#282840,#4a3d78); }
+.ticket-intro p { color: #e0dbf4; }
+.ticket-dialog { border: 0; box-shadow: 0 24px 90px #17162955; }
+.ticket-submit .action { background: #5846a8; color: white; }
+.view-switch { display: none; }
+@media(max-width:760px) {
+  .workspace { grid-template-columns: minmax(0,1fr); gap: 17px; }
+  .workspace .visual-mast { min-height: 190px; padding: 22px; background-size: cover, auto 100%; background-position: center, 68% center; }
+  .visual-mast h1 { font-size: 36px; }
+  .view-switch { display: flex; gap: 4px; background: var(--tint); padding: 4px; border-radius: 12px; }
+  .view-switch a { flex: 1; text-align: center; padding: 6px; font-weight: 650; font-size: 14px; border-radius: 8px; }
+  .view-switch a:first-child, body:has(#updates:target) .view-switch a:last-child { background: var(--paper); color: var(--accent); }
+  body:has(#updates:target) .view-switch a:first-child { background: transparent; color: inherit; }
+  .workspace #updates:not(:target), body:has(#updates:target) #plugins-list { display: none; }
+  #plugins-list, #updates { scroll-margin-top: 60px; }
+}
+@media(max-width:460px) {
+  nav { gap: 10px; }
+  header nav > a:not(.support-link) { display: none; }
+  .workspace .grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .card { grid-template-columns: 44px minmax(0,1fr) auto; padding: 13px; }
+  .card small { grid-area: 1/3; }
+  .card h3 { grid-area: 1/2; }
+  .card span { grid-area: 2/2/3/4; }
+  .card p { margin-top: 6px; grid-column: 2/4; font-size: 13px; }
+}
+.brand b { display: inline-grid; place-items: center; width: 32px; height: 32px; padding: 0; line-height: 1; vertical-align: middle; }
+.ticket select { min-height: 44px; line-height: 1.4; }
+@media(max-width:460px) {
+  .ticket-intro { padding: 18px 48px 18px 20px; }
+  .ticket-intro a { font-size: 13px; }
+}

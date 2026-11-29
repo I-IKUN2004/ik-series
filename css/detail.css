@@ -1,21 +1,21 @@
 .plugin-detail {
-    --detail-bg: #f7f6f0;
-    --detail-paper: #fffef8;
-    --detail-ink: #162e26;
-    --detail-muted: #50655a;
-    --detail-line: #d0d7cc;
-    --detail-wash: #e8eee0;
+    --detail-bg: #f4f5fb;
+    --detail-paper: #ffffff;
+    --detail-ink: #20233c;
+    --detail-muted: #555d78;
+    --detail-line: #d8dbea;
+    --detail-wash: #eeebfb;
     background: var(--detail-bg);
     color: var(--detail-ink);
 }
 
 .dark .plugin-detail {
-    --detail-bg: #17231f;
-    --detail-paper: #202f28;
-    --detail-ink: #edf4e8;
-    --detail-muted: #adbcaf;
-    --detail-line: #435247;
-    --detail-wash: #293c31;
+    --detail-bg: #161827;
+    --detail-paper: #212436;
+    --detail-ink: #f4f2ff;
+    --detail-muted: #b7bed6;
+    --detail-line: #393e55;
+    --detail-wash: #34304d;
 }
 
 .plugin-detail .bg-aurora, .plugin-detail .bg-midnight { display: none; }
