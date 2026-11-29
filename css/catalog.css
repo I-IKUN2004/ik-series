@@ -47,3 +47,87 @@ input,select,textarea{max-width:100%;width:100%;background:var(--paper);border:1
 #feed p { margin-top: .65rem; font-size: .92rem; }
 #feed a { display: inline-block; margin-top: .8rem; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 640px) { #feed { grid-template-columns: 1fr; } }
+
+/* The catalog and forum activity sit side by side on desktop. */
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, .48fr);
+  gap: 24px clamp(20px, 4vw, 56px);
+  margin: 38px 0 48px;
+  align-items: start;
+}
+.workspace-intro { grid-column: 1 / -1; padding: 18px 0 24px; border-bottom: 1px solid var(--line); }
+.workspace-intro h1 { font-size: clamp(34px, 5.5vw, 64px); margin: 6px 0 10px; }
+.workspace-intro p { color: var(--soft); }
+.workspace-platform { font-size: .78rem; font-weight: 700; letter-spacing: .06em; }
+.workspace #plugins-list { margin: 0; }
+.workspace .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.workspace h2 { font-size: clamp(19px, 2.4vw, 25px); }
+.workspace #updates { padding-left: clamp(16px, 3vw, 32px); border-left: 1px solid var(--line); }
+.workspace #updates .heading { gap: 10px; flex-wrap: wrap; }
+.workspace #updates .heading a { color: var(--soft); }
+.workspace #feed { grid-template-columns: 1fr; gap: 8px; }
+.workspace #feed > li { padding: 14px 16px; }
+.support-link { font-weight: 650; }
+
+/* Keep the form static for Netlify and enhance it with a dialog when JS is available. */
+.ticket { scroll-margin: 24px; }
+.ticket-dialog {
+  width: min(850px, calc(100% - 28px));
+  max-height: calc(100dvh - 28px);
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.ticket-dialog::backdrop { background: #101f19ae; }
+.ticket-dialog .ticket { margin: 0; }
+html:has(.ticket-dialog[open]) { overflow: hidden; }
+.ticket-layout {
+  display: grid;
+  grid-template-columns: minmax(200px, .65fr) minmax(0, 1.45fr);
+  border-radius: inherit;
+  background: var(--paper);
+}
+.ticket-intro {
+  position: relative;
+  padding: clamp(22px, 4vw, 38px);
+  background: #243e32;
+  color: #f4f8ec;
+}
+.ticket-intro h2 { font-size: clamp(29px, 4vw, 42px); margin: 4px 0 14px; }
+.ticket-intro p { color: #cfdbcb; }
+.ticket-intro a { display: inline-block; margin-top: 24px; text-decoration: underline; }
+.ticket-close {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #a7bcaa;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.ticket form { display: grid; gap: 16px; padding: clamp(18px, 4vw, 38px); }
+.ticket .fields { margin: 0; }
+.ticket-submit { display: flex; gap: 12px; align-items: end; }
+.ticket-submit label { flex: 1; min-width: 0; }
+.ticket-submit .action { margin: 0; min-height: 46px; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .workspace { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+  .workspace #updates { padding: 0; border: 0; }
+}
+@media (max-width: 560px) {
+  .ticket-layout { grid-template-columns: minmax(0, 1fr); }
+  .ticket-intro { padding-right: 45px; }
+  .ticket-intro h2 { margin: 0 0 4px; }
+  .ticket-intro a { margin-top: 8px; }
+  .ticket-submit { display: grid; }
+}
+@media (max-width: 460px) {
+  .workspace .grid { grid-template-columns: 1fr; }
+}

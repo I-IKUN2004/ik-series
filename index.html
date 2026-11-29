@@ -1,9 +1,205 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>IK Series · 基岩版插件目录</title><meta name="description" content="I IKUN2004 的基岩版插件目录、MineBBS 更新与问题反馈。"><link rel="stylesheet" href="css/catalog.css"><script src="js/catalog.js" defer></script></head>
-<body><header><a class="brand" href="#top"><b>IK</b> Series</a><nav><a href="#plugins-list">插件</a><a href="#updates">动态</a><a href="#ticket">工单</a><button id="theme" aria-label="切换明暗主题">◐</button></nav></header>
-<main id="top"><section class="hero"><div><small>LeviLamina / LSE JavaScript</small><h1>IK 系列<br>插件手册<span>.</span></h1><p>为基岩版生存服挑选插件，查看版本更新，向作者反馈问题。</p><a class="action" href="#plugins-list">浏览插件 ↓</a></div><div class="art" aria-hidden="true"><div class="block"></div><strong>IK</strong></div></section>
-<section id="plugins-list"><div class="heading"><h2>插件目录</h2><input id="search" type="search" placeholder="搜索名称或玩法" aria-label="搜索插件"></div><div class="grid"><a class="card" href="bank.html"><span>银行储蓄系统 · v3.1.4</span><h3>IKBank</h3><p>优化版银行插件，支持自动扣款与惩罚系统。</p><i aria-hidden="true">↗</i></a><a class="card" href="dailyorder.html"><span>每日任务系统 · v3.1.0</span><h3>IKDailyOrder Pro</h3><p>支持任务刷新、多元奖励与深度交互的 Pro 级悬赏系统。</p><i aria-hidden="true">↗</i></a><a class="card" href="fly.html"><span>领地飞行 · v2.5.0</span><h3>IKPland_Fly</h3><p>专为IKPland领地系统打造的付费飞行插件，支持自定义计费。</p><i aria-hidden="true">↗</i></a><a class="card" href="rank.html"><span>全能排行榜 · v2.0.0</span><h3>IKRank</h3><p>服务器多维度排行榜系统，支持挖掘、击杀、财富等十余种统计。</p><i aria-hidden="true">↗</i></a><a class="card" href="statslb.html"><span>全息排行榜 · v2.0.0</span><h3>IK-StatsLB</h3><p>依托于IKRank的排行榜全息显示插件，支持自定义悬浮文字。</p><i aria-hidden="true">↗</i></a><a class="card" href="ikmsg.html"><span>私聊系统 · v1.3.0</span><h3>IKmsg</h3><p>现代化的私聊系统，支持离线留言、聊天记录查看与GUI交互菜菜单。</p><i aria-hidden="true">↗</i></a><a class="card" href="broadcast.html"><span>全服广播 · v1.3.0</span><h3>IKBroadcast</h3><p>支持Toast、Title等多种形式的全服广播，包含匿名发送与VIP优惠功能。</p><i aria-hidden="true">↗</i></a><a class="card" href="suicide.html"><span>自杀助手 · v1.1.0</span><h3>IKSuicide</h3><p>记录坐标并自杀，提供付费返回死亡点的便捷功能。</p><i aria-hidden="true">↗</i></a><a class="card" href="chatfilter.html"><span>聊天过滤 · v1.1.0</span><h3>IKChatFilter</h3><p>基于正则表达式的智能聊天过滤，支持自动警告、禁言及黑名单机制。</p><i aria-hidden="true">↗</i></a><a class="card" href="ikdungeon.html"><span>副本系统 · v1.0.0</span><h3>IKDungeon</h3><p>打造极致的 PVE 副本与 Boss 挑战体验，难度梯度，连来绝杀试炼。</p><i aria-hidden="true">↗</i></a><a class="card" href="weathertime.html"><span>呼风唤雨 · v1.0.0</span><h3>IKWeatherTime</h3><p>方便快捷的天气与时间管理插件，支持经济系统互动。</p><i aria-hidden="true">↗</i></a><a class="card" href="private.html"><span>领地门禁 · v1.0.0</span><h3>IKPland_Private</h3><p>领地门禁与黑名单管理系统，保护您的私有领地不受侵犯。</p><i aria-hidden="true">↗</i></a><a class="card" href="groupannounce.html"><span>群公告同步 · v1.0.0</span><h3>IKGroupAnnounce</h3><p>实时同步QQ群公告到游戏内，支持自动高亮与进服弹窗提醒。</p><i aria-hidden="true">↗</i></a><a class="card" href="ikban.html"><span>关联封禁 · v1.0.0</span><h3>IKBan</h3><p>高级封禁系统，支持UUID/IP/设备ID五重关联验证与IP归属地查询。</p><i aria-hidden="true">↗</i></a><a class="card" href="iktssy.html"><span>烫手山芋 · v1.0.0</span><h3>IKTssy</h3><p>紧张刺激的烫手山芋小游戏，谁是那个倒霉蛋？</p><i aria-hidden="true">↗</i></a></div><p hidden id="empty">没有找到匹配的插件，试试“银行”或“任务”。</p></section>
-<section id="updates"><div class="heading"><h2>MineBBS 更新</h2><a href="https://www.minebbs.com/resources/authors/i-ikun.97513/">作者资源页 ↗</a></div><p id="sync" role="status">正在读取论坛更新…</p><ul id="feed"></ul><details id="notice" hidden><summary>站内公告</summary><div></div></details></section>
-<section id="ticket"><div class="heading"><h2>提交工单</h2></div><form name="plugin-ticket" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field"><input type="hidden" name="form-name" value="plugin-ticket"><label hidden>请留空<input name="bot-field"></label><div class="fields"><label>插件名称<input name="plugin" list="plugins" required maxlength="100" placeholder="选择或输入插件"><datalist id="plugins"><option value="IKBank"><option value="IKDailyOrder Pro"><option value="IKPland_Fly"><option value="IKRank"><option value="IK-StatsLB"><option value="IKmsg"><option value="IKBroadcast"><option value="IKSuicide"><option value="IKChatFilter"><option value="IKDungeon"><option value="IKWeatherTime"><option value="IKPland_Private"><option value="IKGroupAnnounce"><option value="IKBan"><option value="IKTssy"></datalist></label><label>反馈类型<select name="type"><option>插件 Bug</option><option>功能建议</option><option>兼容性问题</option></select></label><label>插件与服务端版本<input name="version" required placeholder="插件版本 / BDS / LeviLamina"></label><label>联系邮箱（选填）<input type="email" name="email" autocomplete="email"></label></div><label>问题描述<textarea name="message" rows="5" required maxlength="10000" placeholder="你做了什么？预期结果和实际表现分别是什么？可附相关报错。"></textarea></label><button class="action">发送工单 ↗</button></form></section></main>
-<footer id="contact"><b>I IKUN2004</b><a href="https://qm.qq.com/q/UZ9Pe0tlKK">作者 QQ</a><a href="https://qm.qq.com/q/ETqJmMVqww">插件交流群</a><a href="https://github.com/I-IKUN2004/ik-series">GitHub ↗</a></footer></body></html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IK Series · 基岩版插件目录</title>
+<meta name="description" content="I IKUN2004 的基岩版插件目录、MineBBS 更新与问题反馈。">
+<link rel="stylesheet" href="css/catalog.css">
+<script src="js/catalog.js" defer>
+</script>
+</head>
+<body>
+<header>
+<a class="brand" href="#top">
+<b>IK</b> Series</a>
+<nav>
+<a href="#plugins-list">插件</a>
+<a href="#updates">动态</a>
+<a class="support-link" href="#ticket">提交工单 ↗</a>
+<button id="theme" aria-label="切换明暗主题">◐</button>
+</nav>
+</header>
+<main id="top">
+<div class="workspace">
+<div class="workspace-intro">
+  <p class="workspace-platform">LeviLamina / LSE JavaScript</p>
+  <h1>IK 系列插件</h1>
+  <p>Minecraft 基岩版生存服插件目录</p>
+</div>
+<section id="plugins-list">
+<div class="heading">
+<h2>插件目录</h2>
+<input id="search" type="search" placeholder="搜索名称或玩法" aria-label="搜索插件">
+</div>
+<div class="grid">
+<a class="card" href="bank.html">
+<span>银行储蓄系统 · v3.1.4</span>
+<h3>IKBank</h3>
+<p>优化版银行插件，支持自动扣款与惩罚系统。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="dailyorder.html">
+<span>每日任务系统 · v3.1.0</span>
+<h3>IKDailyOrder Pro</h3>
+<p>支持任务刷新、多元奖励与深度交互的 Pro 级悬赏系统。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="fly.html">
+<span>领地飞行 · v2.5.0</span>
+<h3>IKPland_Fly</h3>
+<p>专为IKPland领地系统打造的付费飞行插件，支持自定义计费。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="rank.html">
+<span>全能排行榜 · v2.0.0</span>
+<h3>IKRank</h3>
+<p>服务器多维度排行榜系统，支持挖掘、击杀、财富等十余种统计。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="statslb.html">
+<span>全息排行榜 · v2.0.0</span>
+<h3>IK-StatsLB</h3>
+<p>依托于IKRank的排行榜全息显示插件，支持自定义悬浮文字。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="ikmsg.html">
+<span>私聊系统 · v1.3.0</span>
+<h3>IKmsg</h3>
+<p>现代化的私聊系统，支持离线留言、聊天记录查看与GUI交互菜菜单。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="broadcast.html">
+<span>全服广播 · v1.3.0</span>
+<h3>IKBroadcast</h3>
+<p>支持Toast、Title等多种形式的全服广播，包含匿名发送与VIP优惠功能。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="suicide.html">
+<span>自杀助手 · v1.1.0</span>
+<h3>IKSuicide</h3>
+<p>记录坐标并自杀，提供付费返回死亡点的便捷功能。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="chatfilter.html">
+<span>聊天过滤 · v1.1.0</span>
+<h3>IKChatFilter</h3>
+<p>基于正则表达式的智能聊天过滤，支持自动警告、禁言及黑名单机制。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="ikdungeon.html">
+<span>副本系统 · v1.0.0</span>
+<h3>IKDungeon</h3>
+<p>打造极致的 PVE 副本与 Boss 挑战体验，难度梯度，连来绝杀试炼。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="weathertime.html">
+<span>呼风唤雨 · v1.0.0</span>
+<h3>IKWeatherTime</h3>
+<p>方便快捷的天气与时间管理插件，支持经济系统互动。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="private.html">
+<span>领地门禁 · v1.0.0</span>
+<h3>IKPland_Private</h3>
+<p>领地门禁与黑名单管理系统，保护您的私有领地不受侵犯。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="groupannounce.html">
+<span>群公告同步 · v1.0.0</span>
+<h3>IKGroupAnnounce</h3>
+<p>实时同步QQ群公告到游戏内，支持自动高亮与进服弹窗提醒。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="ikban.html">
+<span>关联封禁 · v1.0.0</span>
+<h3>IKBan</h3>
+<p>高级封禁系统，支持UUID/IP/设备ID五重关联验证与IP归属地查询。</p>
+<i aria-hidden="true">↗</i>
+</a>
+<a class="card" href="iktssy.html">
+<span>烫手山芋 · v1.0.0</span>
+<h3>IKTssy</h3>
+<p>紧张刺激的烫手山芋小游戏，谁是那个倒霉蛋？</p>
+<i aria-hidden="true">↗</i>
+</a>
+</div>
+<p hidden id="empty">没有找到匹配的插件，试试“银行”或“任务”。</p>
+</section>
+<aside id="updates" aria-label="MineBBS 动态">
+<div class="heading">
+<h2>MineBBS 更新</h2>
+<a href="https://www.minebbs.com/resources/authors/i-ikun.97513/">作者资源页 ↗</a>
+</div>
+<p id="sync" role="status">正在读取论坛更新…</p>
+<ul id="feed">
+</ul>
+<details id="notice" hidden>
+<summary>站内公告</summary>
+<div>
+</div>
+</details>
+</aside>
+</div>
+<section id="ticket" class="ticket">
+<div class="ticket-layout">
+  <div class="ticket-intro">
+    <button type="button" class="ticket-close" aria-label="关闭工单" hidden>×</button>
+    <p>IK Series</p>
+    <h2 id="ticket-title">插件支持</h2>
+    <p>提交 Bug 或功能建议。作者会通过你填写的邮箱回复。</p>
+    <a href="https://qm.qq.com/q/ETqJmMVqww">插件交流群 ↗</a>
+  </div>
+<form name="plugin-ticket" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="bot-field">
+<input type="hidden" name="form-name" value="plugin-ticket">
+<label hidden>请留空<input name="bot-field">
+</label>
+<div class="fields">
+<label>插件名称<input name="plugin" list="plugins" required maxlength="100" placeholder="选择或输入插件">
+<datalist id="plugins">
+<option value="IKBank">
+<option value="IKDailyOrder Pro">
+<option value="IKPland_Fly">
+<option value="IKRank">
+<option value="IK-StatsLB">
+<option value="IKmsg">
+<option value="IKBroadcast">
+<option value="IKSuicide">
+<option value="IKChatFilter">
+<option value="IKDungeon">
+<option value="IKWeatherTime">
+<option value="IKPland_Private">
+<option value="IKGroupAnnounce">
+<option value="IKBan">
+<option value="IKTssy">
+</datalist>
+</label>
+<label>反馈类型<select name="type">
+<option>插件 Bug</option>
+<option>功能建议</option>
+<option>兼容性问题</option>
+</select>
+</label>
+</div>
+<label>插件与服务端版本<input name="version" required placeholder="插件版本 / BDS / LeviLamina">
+</label>
+<label>问题描述<textarea name="message" rows="5" required maxlength="10000" placeholder="你做了什么？预期结果和实际表现分别是什么？可附相关报错。">
+</textarea>
+</label>
+<div class="ticket-submit">
+  <label>回复邮箱<input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+</label>
+  <button class="action" type="submit">发送工单 ↗</button>
+</div>
+</form>
+</div>
+</section>
+</main>
+<footer id="contact">
+<b>I IKUN2004</b>
+<a href="https://qm.qq.com/q/UZ9Pe0tlKK">作者 QQ</a>
+<a href="https://qm.qq.com/q/ETqJmMVqww">插件交流群</a>
+<a href="https://github.com/I-IKUN2004/ik-series">GitHub ↗</a>
+</footer>
+</body>
+</html>

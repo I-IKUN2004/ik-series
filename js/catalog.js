@@ -21,12 +21,37 @@ const plugin = new URLSearchParams(location.search).get('plugin');
 if (plugin) form.elements.plugin.value = plugin.slice(0, 100);
 const netlifySite = 'https://ik-series-ikun.netlify.app';
 const onPages = location.hostname.endsWith('.github.io');
+const ticket = byId('ticket');
+const ticketLink = document.querySelector('.support-link');
+const formUrl = netlifySite + '/' + location.search + '#ticket';
 if (onPages) {
-  const link = document.createElement('a');
-  link.className = 'action';
-  link.href = netlifySite + '/' + location.search + '#ticket';
-  link.textContent = '打开工单表单 ↗';
-  form.replaceWith(link);
+  ticketLink.href = formUrl;
+  if (location.hash === '#ticket') location.replace(formUrl);
+  ticket.hidden = true;
+} else if (typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'ticket-dialog';
+  dialog.setAttribute('aria-labelledby', 'ticket-title');
+  ticket.before(dialog);
+  dialog.append(ticket);
+  const closeTicket = ticket.querySelector('.ticket-close');
+  closeTicket.hidden = false;
+  closeTicket.addEventListener('click', () => dialog.close());
+  const openTicket = () => {
+    if (!dialog.open) dialog.showModal();
+  };
+  ticketLink.addEventListener('click', event => {
+    event.preventDefault();
+    openTicket();
+  });
+  if (location.hash === '#ticket') openTicket();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#ticket') openTicket();
+  });
+  dialog.addEventListener('close', () => {
+    if (location.hash === '#ticket') history.replaceState(null, '', location.pathname + location.search);
+    ticketLink.focus();
+  });
 }
 function plainText(value) {
   const fragment = document.createElement('template');
