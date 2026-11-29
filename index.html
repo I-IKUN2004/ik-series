@@ -6,7 +6,7 @@
 <title>IK Series · 基岩版插件目录</title>
 <meta name="description" content="I IKUN2004 的基岩版插件目录、MineBBS 更新与问题反馈。">
 <link rel="stylesheet" href="css/catalog.css">
-<link rel="stylesheet" href="css/harbor.css">
+<link rel="stylesheet" href="css/feature-art.css">
 <link rel="stylesheet" href="css/studio.css">
 <script src="js/catalog.js" defer>
 </script>
@@ -15,29 +15,23 @@
 <header>
 <a class="brand" href="#top">
 <b>IK</b> Series</a>
-<nav>
-<a href="#plugins-list">插件</a>
-<a href="#updates">动态</a>
-<a class="support-link" href="#ticket">提交工单 ↗</a>
-<button id="theme" aria-label="切换明暗主题">◐</button>
-</nav>
+<nav aria-label="主导航"><a href="#plugins-list">插件目录</a><a href="#updates">论坛动态</a><a href="assistant.html">AI 问答</a></nav>
+<div class="header-tools"><a class="support-link" href="#ticket">提交工单</a><button id="theme" aria-label="切换明暗主题">明暗</button></div>
 </header>
 <main id="top">
-<div class="workspace">
-<div class="workspace-intro visual-mast">
-  <p class="workspace-platform">LeviLamina / LSE JavaScript</p>
-  <h1>IK 插件工坊</h1>
-  <p>基岩版生存服插件 · I IKUN2004</p>
-  <a class="ask-link" href="assistant.html">开服 AI 助手 ↗</a>
-</div>
-<div class="view-switch" aria-label="浏览内容"><a href="#plugins-list">插件目录</a><a href="#updates">论坛动态</a><a href="assistant.html">AI 问答 ↗</a></div>
+<section class="front">
+  <div class="title-line"><h1>IK 插件工坊<span>.</span></h1><p>为 Minecraft 基岩版生存服开发<br>LeviLamina / LSE 插件</p></div>
+  <div class="features">
+    <a class="feature lead" href="bank.html"><div class="feature-copy"><small>IKBank</small><h2>银行储蓄系统</h2><p>存款、贷款与每日结算</p><span>查看插件 ↗</span></div><i class="cover art-bank"></i></a>
+    <a class="feature quest" href="dailyorder.html"><div class="feature-copy"><small>IKDailyOrder Pro</small><h2>每日任务</h2><p>悬赏任务与多元奖励</p></div><i class="cover art-order"></i></a>
+    <a class="feature dungeon" href="ikdungeon.html"><div class="feature-copy"><small>IKDungeon</small><h2>副本挑战</h2><p>多人组队挑战 Boss</p></div><i class="cover art-dungeon"></i></a>
+  </div>
+</section>
 <section id="plugins-list">
-<div class="heading">
-<h2>插件目录</h2>
-<input id="search" type="search" placeholder="搜索名称或玩法" aria-label="搜索插件">
-</div>
+<div class="heading"><h2>插件目录</h2><input id="search" type="search" placeholder="搜索插件名或玩法" aria-label="搜索插件"></div>
+<div class="library-layout"><div class="categories" aria-label="插件分类"><button type="button" aria-pressed="true">全部</button><button type="button" aria-pressed="false">经济与任务</button><button type="button" aria-pressed="false">玩法拓展</button><button type="button" aria-pressed="false">管理工具</button><button type="button" aria-pressed="false">聊天与社区</button></div>
 <div class="grid">
-<a class="card" href="bank.html">
+<a class="card" data-category="经济与任务" href="bank.html">
 <b class="plugin-icon" aria-hidden="true">🏦</b>
 <small>v3.1.4</small>
 <h3>银行储蓄系统</h3>
@@ -45,7 +39,7 @@
 <p>优化版银行插件，支持自动扣款与惩罚系统。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="dailyorder.html">
+<a class="card" data-category="经济与任务" href="dailyorder.html">
 <b class="plugin-icon" aria-hidden="true">📜</b>
 <small>v3.1.0</small>
 <h3>每日任务系统</h3>
@@ -53,7 +47,7 @@
 <p>支持任务刷新、多元奖励与深度交互的 Pro 级悬赏系统。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="fly.html">
+<a class="card" data-category="玩法拓展" href="fly.html">
 <b class="plugin-icon" aria-hidden="true">🪽</b>
 <small>v2.5.0</small>
 <h3>领地飞行</h3>
@@ -61,7 +55,7 @@
 <p>专为IKPland领地系统打造的付费飞行插件，支持自定义计费。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="rank.html">
+<a class="card" data-category="玩法拓展" href="rank.html">
 <b class="plugin-icon" aria-hidden="true">🏆</b>
 <small>v2.0.0</small>
 <h3>全能排行榜</h3>
@@ -69,7 +63,7 @@
 <p>服务器多维度排行榜系统，支持挖掘、击杀、财富等十余种统计。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="statslb.html">
+<a class="card" data-category="管理工具" href="statslb.html">
 <b class="plugin-icon" aria-hidden="true">📊</b>
 <small>v2.0.0</small>
 <h3>全息排行榜</h3>
@@ -77,7 +71,7 @@
 <p>依托于IKRank的排行榜全息显示插件，支持自定义悬浮文字。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="ikmsg.html">
+<a class="card" data-category="聊天与社区" href="ikmsg.html">
 <b class="plugin-icon" aria-hidden="true">💬</b>
 <small>v1.3.0</small>
 <h3>私聊系统</h3>
@@ -85,7 +79,7 @@
 <p>现代化的私聊系统，支持离线留言、聊天记录查看与GUI交互菜菜单。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="broadcast.html">
+<a class="card" data-category="聊天与社区" href="broadcast.html">
 <b class="plugin-icon" aria-hidden="true">📣</b>
 <small>v1.3.0</small>
 <h3>全服广播</h3>
@@ -93,7 +87,7 @@
 <p>支持Toast、Title等多种形式的全服广播，包含匿名发送与VIP优惠功能。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="suicide.html">
+<a class="card" data-category="玩法拓展" href="suicide.html">
 <b class="plugin-icon" aria-hidden="true">💀</b>
 <small>v1.1.0</small>
 <h3>自杀助手</h3>
@@ -101,7 +95,7 @@
 <p>记录坐标并自杀，提供付费返回死亡点的便捷功能。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="chatfilter.html">
+<a class="card" data-category="管理工具" href="chatfilter.html">
 <b class="plugin-icon" aria-hidden="true">🛡️</b>
 <small>v1.1.0</small>
 <h3>聊天过滤</h3>
@@ -109,7 +103,7 @@
 <p>基于正则表达式的智能聊天过滤，支持自动警告、禁言及黑名单机制。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="ikdungeon.html">
+<a class="card" data-category="玩法拓展" href="ikdungeon.html">
 <b class="plugin-icon" aria-hidden="true">🏰</b>
 <small>v1.0.0</small>
 <h3>副本系统</h3>
@@ -117,7 +111,7 @@
 <p>打造极致的 PVE 副本与 Boss 挑战体验，难度梯度，连来绝杀试炼。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="weathertime.html">
+<a class="card" data-category="管理工具" href="weathertime.html">
 <b class="plugin-icon" aria-hidden="true">🌤️</b>
 <small>v1.0.0</small>
 <h3>呼风唤雨</h3>
@@ -125,7 +119,7 @@
 <p>方便快捷的天气与时间管理插件，支持经济系统互动。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="private.html">
+<a class="card" data-category="管理工具" href="private.html">
 <b class="plugin-icon" aria-hidden="true">🔑</b>
 <small>v1.0.0</small>
 <h3>领地门禁</h3>
@@ -133,7 +127,7 @@
 <p>领地门禁与黑名单管理系统，保护您的私有领地不受侵犯。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="groupannounce.html">
+<a class="card" data-category="聊天与社区" href="groupannounce.html">
 <b class="plugin-icon" aria-hidden="true">🔔</b>
 <small>v1.0.0</small>
 <h3>群公告同步</h3>
@@ -141,7 +135,7 @@
 <p>实时同步QQ群公告到游戏内，支持自动高亮与进服弹窗提醒。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="ikban.html">
+<a class="card" data-category="管理工具" href="ikban.html">
 <b class="plugin-icon" aria-hidden="true">🔒</b>
 <small>v1.0.0</small>
 <h3>关联封禁</h3>
@@ -149,7 +143,7 @@
 <p>高级封禁系统，支持UUID/IP/设备ID五重关联验证与IP归属地查询。</p>
 <i aria-hidden="true">↗</i>
 </a>
-<a class="card" href="iktssy.html">
+<a class="card" data-category="玩法拓展" href="iktssy.html">
 <b class="plugin-icon" aria-hidden="true">🥔</b>
 <small>v1.0.0</small>
 <h3>烫手山芋</h3>
@@ -158,7 +152,7 @@
 <i aria-hidden="true">↗</i>
 </a>
 </div>
-<p hidden id="empty">没有找到匹配的插件，试试“银行”或“任务”。</p>
+</div><p hidden id="empty">没有找到匹配的插件，试试“银行”或“任务”。</p>
 </section>
 <aside id="updates" aria-label="MineBBS 动态">
 <div class="heading">
@@ -174,7 +168,6 @@
 </div>
 </details>
 </aside>
-</div>
 <section id="ticket" class="ticket">
 <div class="ticket-layout">
   <div class="ticket-intro">

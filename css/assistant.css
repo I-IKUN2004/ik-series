@@ -1,6 +1,7 @@
-.help-room { display:grid; grid-template-columns:minmax(220px,.7fr) minmax(0,1.6fr); gap:24px; align-items:start; padding:24px 0; }
+.help-room { display:grid; grid-template-columns:minmax(0,1.55fr) minmax(240px,.8fr); gap:24px; align-items:start; padding:24px 0; }
 .handbook,.conversation { border:1px solid var(--line); border-radius:16px; padding:clamp(18px,3vw,34px); }
-.handbook { background:#262642; color:#efedff; }
+.handbook { grid-column:2; grid-row:1; background:#293e38; color:#fffae7; }
+.conversation { grid-column:1; grid-row:1; }
 .handbook h1 { font:750 clamp(32px,4vw,54px)/1.2 system-ui,sans-serif; }
 .handbook a { display:block; text-decoration:underline; margin:18px 0; }
 .handbook ol { padding-left:22px; }
@@ -16,3 +17,5 @@
 .send-row small,#answer-status { color:var(--soft); }
 .send-row button { margin:0; }
 @media(max-width:720px){.help-room { grid-template-columns:1fr; padding-top:0; gap:12px; }.handbook h1 { margin:.2em 0; }.handbook a { margin:8px 0; }}
+
+@media(max-width:720px){.conversation,.handbook{grid-column:1;grid-row:auto}.conversation{order:-1}}

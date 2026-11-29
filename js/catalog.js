@@ -3,11 +3,24 @@ const root = document.documentElement;
 root.classList.toggle('dark', (localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')) === 'dark');
 byId('theme').onclick = () => localStorage.setItem('theme', root.classList.toggle('dark') ? 'dark' : 'light');
 const cards = Array.from(document.querySelectorAll('.card'));
-byId('search').oninput = event => {
-  const query = event.target.value.trim().toLowerCase();
-  for (const card of cards) card.hidden = !card.textContent.toLowerCase().includes(query);
+const filters = [...document.querySelectorAll('.categories button')];
+let category = '全部';
+function filterCatalog() {
+  const query = byId('search').value.trim().toLowerCase();
+  for (const card of cards) {
+    card.hidden = (category !== '全部' && card.dataset.category !== category) ||
+      !card.textContent.toLowerCase().includes(query);
+  }
   byId('empty').hidden = cards.some(card => !card.hidden);
-};
+}
+byId('search').addEventListener('input', filterCatalog);
+for (const filter of filters) {
+  filter.onclick = () => {
+    category = filter.textContent;
+    filters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+    filterCatalog();
+  };
+}
 fetch('js/announcements.json').then(r => r.json()).then(rows => {
   const active = rows.filter(r => r.active).sort((a,b) => b.date.localeCompare(a.date))[0];
   if (!active) return;
