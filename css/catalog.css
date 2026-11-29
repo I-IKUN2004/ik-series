@@ -8,3 +8,42 @@ input,select,textarea{max-width:100%;width:100%;background:var(--paper);border:1
 @media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{gap:16px}.art{aspect-ratio:1}.hero p{font-size:14px}}
 @media(max-width:480px){.hero{grid-template-columns:1fr 27%}.grid,.fields{grid-template-columns:1fr}.card{padding:14px 18px}.art{aspect-ratio:.78}.block{width:52%}.art strong{font-size:30px}section{margin-bottom:40px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+#updates .heading { margin-bottom: .65rem; }
+#sync { font-size: .875rem; margin-bottom: 1rem; }
+#feed {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  margin: 0 0 1rem;
+}
+#feed > li {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  overflow-wrap: anywhere;
+}
+.update-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: .65rem;
+  color: var(--soft);
+  font-size: .8rem;
+}
+.update-meta span {
+  border: 1px solid var(--line);
+  padding: .1rem .45rem;
+  border-radius: 4px;
+  font-weight: 650;
+}
+#feed h3 { line-height: 1.4; font-size: 1.15rem; }
+#feed details { padding: .7rem 0 0; border: 0; }
+#feed summary { color: var(--soft); font-size: .9rem; }
+#feed p { margin-top: .65rem; font-size: .92rem; }
+#feed a { display: inline-block; margin-top: .8rem; font-size: .85rem; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 640px) { #feed { grid-template-columns: 1fr; } }

@@ -23,49 +23,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/detail.css">
 </head>
 
-<body
-    class="text-slate-800 dark:text-slate-200 selection:bg-indigo-100 selection:text-indigo-600 dark:selection:bg-indigo-900 dark:selection:text-indigo-300">
+<body class="plugin-detail text-slate-800 dark:text-slate-200 selection:bg-indigo-100 selection:text-indigo-600 dark:selection:bg-indigo-900 dark:selection:text-indigo-300">
 
     <div class="bg-aurora"></div>
     <div class="bg-midnight"></div>
 
-    <nav class="fixed w-full z-50 glass-card border-b border-white/50 dark:border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16 items-center">
-                <a href="index.html" class="flex-shrink-0 flex items-center gap-2">
-                    <div
-                        class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center text-white font-bold">
-                        IK</div>
-                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white">SERIES</span>
-                </a>
-                <div class="flex items-center gap-4">
-                    <button onclick="toggleTheme()"
-                        class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-slate-600 dark:text-yellow-300 hover:bg-white/50 dark:hover:bg-slate-700 transition border border-white/50 dark:border-white/10">
-                        <i class="fa-solid fa-sun dark:hidden"></i>
-                        <i class="fa-solid fa-moon hidden dark:inline"></i>
-                    </button>
-                </div>
-            </div>
+    <nav class="detail-nav" aria-label="主导航">
+        <a class="detail-brand" href="index.html"><b>IK</b> Series</a>
+        <div>
+            <a href="index.html#plugins-list">插件目录</a>
+            <a href="index.html#updates">更新</a>
+            <button type="button" onclick="toggleTheme()" aria-label="切换明暗主题">◐</button>
         </div>
     </nav>
 
-    <div class="pt-24 min-h-screen flex flex-col justify-between">
+    <div class="detail-shell min-h-screen flex flex-col justify-between">
         <main class="page-section active block">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-                <a href="index.html"
-                    class="mb-8 flex items-center text-slate-500 hover:text-indigo-600 dark:text-slate-400 dark:hover:text-indigo-400 transition inline-block">
-                    <i class="fa-solid fa-arrow-left mr-2"></i> 返回首页
-                </a>
+                <a href="index.html#plugins-list" class="detail-back">← 插件目录</a>
 
-                <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-12">
+                <div class="detail-intro">
                     <div>
                         <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white mb-2">IK-StatsLB <span
                                 class="text-lg font-normal text-slate-500 dark:text-slate-400 ml-2">全息排行榜</span></h1>
                         <p class="text-violet-600 dark:text-violet-400 font-medium">类型: 展示 / 装饰 / 附属</p>
                     </div>
-                    <div class="mt-4 md:mt-0 flex gap-3">
+                    <div class="detail-actions">
                         <a href="http://b-bu.cn/b00g45cvaf" target="_blank"
                             class="download-btn download-btn-pulse px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg shadow-lg"
                             style="--btn-color-rgb: 5, 150, 105;">
@@ -75,7 +61,7 @@
                             <i class="fa-solid fa-lock"></i>
                             <span>密码: IK系列</span>
                         </span>
-                        <button onclick="toggleChangelog()" class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition"><i class="fa-solid fa-history mr-2"></i>更新日志</button> <a href="#" class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition"><i class="fa-brands fa-github mr-2"></i>源码</a>
+                        <button onclick="toggleChangelog()" class="px-6 py-2 glass-card hover:bg-white/80 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-lg transition"><i class="fa-solid fa-history mr-2"></i>更新日志</button> <a class="detail-feedback" href="index.html?plugin=IK-StatsLB#ticket">反馈问题 ↗</a>
                     </div>
                 </div>
 
