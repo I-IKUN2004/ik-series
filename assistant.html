@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>开服 AI 助手 · IK Series</title>
+<link rel="stylesheet" href="css/catalog.css"><link rel="stylesheet" href="css/studio.css"><link rel="stylesheet" href="css/assistant.css">
+<script src="js/assistant.js" defer></script></head><body>
+<header><a class="brand" href="index.html"><b>IK</b> Series</a><a href="index.html">返回插件目录 ↗</a></header>
+<main class="help-room"><aside class="handbook"><p>LeviLamina / BDS</p><h1>开服助手</h1>
+<p>从安装 lip 到第一次进服，边看教程边提问。</p>
+<a href="https://levimc.org/zh-Hans/tutorials/server/first-server/" target="_blank" rel="noopener">阅读 LeviMC 官方教程 ↗</a>
+<details><summary>快速开服步骤</summary><ol>
+<li>安装适合系统的 lip，重开终端，用 lip -v 检查安装。</li><li>在单独的服务器文件夹启动 lip，选择带 LeviLamina 标记的游戏版本。</li><li>核对安装计划，阅读协议，安装后启动服务器。</li><li>看到 Server started 后，同机可用 127.0.0.1 和默认端口 19132 连接。</li><li>在服务器页按 Ctrl+C，等世界保存完成再退出。</li>
+</ol></details></aside>
+<section class="conversation"><h2>开服问答</h2>
+<div id="history" role="log" aria-label="对话记录"></div>
+<div class="prompts"><button>第一次开服要装什么？</button><button>怎么确认加载器启动成功？</button></div>
+<form id="question"><label for="ask">你的问题</label><textarea id="ask" rows="3" required maxlength="2400" placeholder="说说你的系统、版本或遇到的问题…"></textarea>
+<div class="send-row"><small>提问和最近几轮对话将发送至 ChatAnywhere。</small><button class="action">发送 ↗</button></div></form>
+<p id="answer-status" role="status"></p></section></main></body></html>
