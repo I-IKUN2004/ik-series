@@ -15,7 +15,7 @@ export default async function ask(request) {
   if (!Array.isArray(messages) || messages.length < 1 || messages.length > 9 ||
       messages.some((m,i) => !m || m.role !== (i % 2 ? 'assistant' : 'user') || typeof m.content !== 'string' || !m.content.trim() || m.content.length > 2400) ||
       messages.at(-1).role !== 'user') return reply({error:'请缩短问题后重试。'},400);
-  const key = process.env.CHATANYWHERE_API_KEY;
+  const key = (globalThis.Netlify?.env?.get('CHATANYWHERE_API_KEY') || process.env.CHATANYWHERE_API_KEY || '').trim();
   if (!key) return reply({error:'站长尚未配置 AI 密钥。你可以先查看快速开服步骤或官方教程。'},503);
   try {
     const response = await fetch('https://api.chatanywhere.tech/v1/chat/completions', {
@@ -24,6 +24,7 @@ export default async function ask(request) {
       body:JSON.stringify({model:'gpt-4o-mini',messages:[{role:'system',content:instructions},...messages.map(({role,content})=>({role,content}))],max_tokens:800})
     });
     if (response.status === 429) return reply({error:'AI 配额或请求频率已达上限，请稍后再试。'},429);
+    if ([401,403].includes(response.status)) return reply({error:'ChatAnywhere 拒绝了当前密钥，请站长核对密钥和模型权限。'},502);
     if (!response.ok) throw Error();
     const answer = (await response.json()).choices?.[0]?.message?.content;
     if (typeof answer !== 'string' || !answer.trim()) throw Error();
