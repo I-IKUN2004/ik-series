@@ -10,7 +10,7 @@
 #history { max-height:48vh; overflow:auto; }
 #history article { padding:14px; margin:10px 0; border-radius:12px; background:var(--bg); white-space:pre-wrap; overflow-wrap:anywhere; }
 #history article.user { margin-left:12%; background:var(--tint); }
-#history strong { display:block; font-size:.8rem; color:var(--soft); }
+#history article > strong { display:block; font-size:.8rem; color:var(--soft); }
 .prompts,.send-row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:15px 0; }
 .prompts button { border:1px solid var(--line); border-radius:1em; padding:5px 12px; background:var(--paper); }
 .send-row { justify-content:space-between; }
@@ -19,3 +19,10 @@
 @media(max-width:720px){.help-room { grid-template-columns:1fr; padding-top:0; gap:12px; }.handbook h1 { margin:.2em 0; }.handbook a { margin:8px 0; }}
 
 @media(max-width:720px){.conversation,.handbook{grid-column:1;grid-row:auto}.conversation{order:-1}}
+
+.answer-body { white-space:normal; line-height:1.7; }
+.answer-body p,.answer-body ul,.answer-body ol { margin:.45em 0; }
+.answer-body ul,.answer-body ol { padding-inline-start:1.6em; }
+.answer-body code { font-family:monospace; padding:.1em .3em; background:var(--paper); border-radius:4px; }
+.answer-body pre { max-width:100%; overflow:auto; padding:10px; background:var(--paper); }
+.answer-body pre code { padding:0; white-space:pre; }
