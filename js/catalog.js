@@ -19,7 +19,7 @@ fetch('js/announcements.json').then(r => r.json()).then(rows => {
 const form = document.querySelector('form');
 const plugin = new URLSearchParams(location.search).get('plugin');
 if (plugin) form.elements.plugin.value = plugin.slice(0, 100);
-const netlifySite = 'https://ik-serie-ikun.netlify.app';
+const netlifySite = 'https://ik-series-ikun.netlify.app';
 const onPages = location.hostname.endsWith('.github.io');
 if (onPages) {
   const link = document.createElement('a');
